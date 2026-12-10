@@ -1686,11 +1686,20 @@ body{background:#f4f6f9 !important;}
   function chunkSizes(x, k){
     var key = x + '-' + k;
     if(!SIZE_CHUNK[key]){
-      SIZE_CHUNK[key] = chunkProducts(x, k).then(function(all){
-        var m = {};
-        for(var id in all){ if(all[id] && all[id].z) m[id] = all[id].z; }
-        return m;
-      });
+      /* 2026-12-10: 목록 썸네일 파일(data/t)에 사이즈 표(_s)도 함께 만들어 두어, 검색 결과가
+         사이즈를 채우려고 무거운 청크(data/c)를 내려받지 않게 한다. _s 가 없는 옛 형식이거나
+         아직 썸네일 목록이 없는 새 청크면 예전처럼 청크 원본에서 읽는다. */
+      var fromChunk = function(){
+        return chunkProducts(x, k).then(function(all){
+          var m = {};
+          for(var id in all){ if(all[id] && all[id].z) m[id] = all[id].z; }
+          return m;
+        });
+      };
+      SIZE_CHUNK[key] = thumbShard(x, k).then(function(t){
+        if(t && t._s && typeof t._s === 'object') return t._s;
+        return fromChunk();
+      }).catch(fromChunk);
     }
     return SIZE_CHUNK[key];
   }
@@ -1718,9 +1727,12 @@ body{background:#f4f6f9 !important;}
       box.appendChild(img);
     }
     thumbShard(x, k).then(function(map){
-      var u = map && map[id];
-      if(u){ paint(u); return; }
-      /* 썸네일 목록이 오래됐으면(새로 올린 상품 등) 청크 원본에서 겉표지를 찾는다 */
+      /* 2026-12-10: 썸네일 목록에 이 상품이 있으면 그 값이 정답이다(겉표지가 없는 상품은 빈 값).
+         목록에 없을 때만(새로 올린 상품 등) 청크 원본에서 찾는다 — 쓸데없는 청크 다운로드 방지 */
+      if(map && Object.prototype.hasOwnProperty.call(map, id)){
+        if(map[id]) paint(map[id]);
+        return;
+      }
       return chunkThumbs(x, k).then(function(m2){ paint(m2 && m2[id]); });
     }).catch(function(){});
   }
