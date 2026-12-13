@@ -565,6 +565,10 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 .is-form .is-ic svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}
 .is-form input{flex:1;min-width:0;height:100%;border:0;background:none;outline:0;font-family:inherit;font-size:12.5px;font-weight:300;letter-spacing:.01em;color:var(--ink);padding:0 2px;border-radius:0}
 .is-form input::placeholder{color:#b2b2b2;font-weight:300;font-size:11.5px;letter-spacing:0}
+/* 2026-12-13 개선 #3 (1번 비비드 9c638365와 동일): 모바일에서 홈 검색 안내문이 잘리지 않게 축약·축소 */
+@media(max-width:340px){
+  .is-form input::placeholder{font-size:10.5px;letter-spacing:-.01em}
+}
 .is-form input::-webkit-search-cancel-button,.is-form input::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 .is-clear{width:30px;height:34px;flex:none;display:none;place-items:center;color:#a8a8a8;font-size:13px;line-height:1}
 .is-clear.on{display:grid}
@@ -850,7 +854,7 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
   <section class="isearch" id="isearch" aria-label="상품 검색">
     <form class="is-form" id="isForm" role="search" autocomplete="off" action="#catalog">
       <span class="is-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
-      <input id="isQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="상품 검색어" placeholder="브랜드, 상품명, 상품번호 검색 (예: 샤넬, 버킨, 500756)">
+      <input id="isQ" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" aria-label="상품 검색어" placeholder="브랜드 · 상품명 · 상품번호 검색">
       <button type="button" class="is-clear" id="isClear" aria-label="검색어 지우기">✕</button>
       <button type="submit" class="is-btn" id="isBtn">Search</button>
     </form>
