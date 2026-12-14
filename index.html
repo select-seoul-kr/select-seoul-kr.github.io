@@ -2995,6 +2995,8 @@ body.admin-on .card .cnav-dots{top:auto;bottom:7px}
     renderWalletHint();
     if(state.mode === 'search'){ renderSearchBrands(); return; }
     if(state.mode === 'wish' || state.mode === 'shared'){ brandsEl.classList.add('hide'); brandsEl.innerHTML = ''; return; }
+    /* 2026-12-14: ● 이번 주 신상으로 모아 보는 동안에는 브랜드 칩을 접는다(1번과 같은 동작) */
+    if(state.week){ brandsEl.classList.add('hide'); brandsEl.innerHTML = ''; return; }
     var chips = brandChips();
     if(!chips.length){ brandsEl.classList.add('hide'); brandsEl.innerHTML = ''; return; }
     brandsEl.classList.remove('hide');
