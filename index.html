@@ -2879,7 +2879,7 @@ body.promo-open .mbar{display:none}
       function step(){
         if(stop || i >= total){ resolve(out); return; }
         var idx = i++;
-        (idx === 0 ? firstChunk() : fetchJSON('data/n/all-' + idx + '.json')).then(function(list){
+        fetchJSON('data/n/all-' + idx + '.json').then(function(list){
           list = list || [];
           var oldest = 0;
           for(var k=0;k<list.length;k++){
