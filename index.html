@@ -305,23 +305,24 @@ body.admin-on .card .new-badge{top:46px}
 /* 검색 결과는 상품 목록 안에서 전체 폭으로 표시 */
 .grid > .srows,.grid > .empty{grid-column:1/-1}
 .srows{display:flex;flex-direction:column}
-.srow{display:flex;align-items:center;gap:12px;padding:10px 20px;border-bottom:1px solid var(--line-soft);text-align:left;width:100%}
+.srow{display:flex;align-items:center;gap:12px;padding:11px 20px;border-bottom:1px solid var(--line-soft);text-align:left;width:100%}
 /* 검색 결과 겉표지 썸네일 — 사진이 도착하기 전에도 자리를 잡아 두어 줄 모양이 흔들리지 않는다 */
-.srow .st{flex:none;width:56px;height:56px;background:#f4f3f1;overflow:hidden;display:block}
+.srow .st{flex:none;width:72px;height:72px;background:#f4f3f1;overflow:hidden;display:block}
 .srow .st img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .12s}
 .srow .st img.on{opacity:1}
 .srow .sbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.srow .sn{font-size:12px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:300}
+.srow .sn{font-size:13.5px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:300}
 .srow .smeta{display:flex;align-items:baseline;gap:9px;min-width:0}
-.srow .sc{font-size:9.5px;color:#a8a8a8;flex:none}
-.srow .sb{font-size:8.5px;letter-spacing:.16em;color:var(--accent);flex:none;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 2026-12-17 개선 #1: 상품번호를 읽기 쉽게 — 손님이 번호로 카톡 문의를 한다 */
+.srow .sc{font-size:12px;color:#6f6f6f;flex:none}
+.srow .sb{font-size:10.5px;letter-spacing:.16em;color:var(--accent);flex:none;text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* 2026-12-03 개선 #1: 검색 결과 행에 사이즈 표시 + 찜(♡) 토글 */
 .srow .sz{font-size:9.5px;color:#a8a8a8;flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
 .srow .heart{flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:#c0c0c0;margin-left:2px}
 .srow .heart svg{width:17px;height:17px;stroke-width:1.4}
 .srow .heart.on{color:#b4574e}
 .srow .heart:active{background:#faf9f7}
-@media(min-width:900px){ .srow{padding:12px 40px} .srow .st{width:64px;height:64px} .srow .sn{font-size:13px} .srow .heart:hover{color:#8a8a8a} .srow .heart.on:hover{color:#b4574e} }
+@media(min-width:900px){ .srow{padding:12px 40px} .srow .st{width:72px;height:72px} .srow .sn{font-size:13.5px} .srow .heart:hover{color:#8a8a8a} .srow .heart.on:hover{color:#b4574e} }
 .grid > .search-more{grid-column:1/-1}
 /* 2026-12-14 개선 #1: 검색 결과 사진 보기 — 모바일 2열 / PC 4열 카드. 안쪽은 목록(.grid)과 같은 카드 모양이라
    사진·브랜드 배지·이름·상품번호가 그대로 보인다. 목록 보기(.srows)는 손대지 않는다. */
@@ -521,6 +522,8 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 .rec-card .ph{display:block;width:76px;aspect-ratio:3/4;overflow:hidden;background:#f5f5f5;border:1px solid var(--line-soft)}
 .rec-card .ph img{width:100%;height:100%;object-fit:cover}
 .rec-card .nm{display:block;font-size:9.5px;line-height:1.5;margin-top:6px;color:#5f5f5f;font-weight:300;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 2026-12-17 개선 #3: 같은 이름 상품도 구분되게 최근 본 상품 카드에 상품번호를 함께 적는다 */
+.rec-card .no{display:block;margin-top:2px;font-size:8.5px;line-height:1.4;letter-spacing:.04em;color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
 @media(min-width:900px){
   .recent{padding:20px 0 4px}
   .recent-head{padding:0 40px 12px}
@@ -589,7 +592,10 @@ footer .copy{margin-top:34px;padding-top:18px;border-top:1px solid var(--line-so
 .topnote .tn-dot{width:4px;height:4px;border-radius:50%;background:var(--kakao-bg);flex:none}
 .topnote .tn-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none;min-width:0;font-weight:300;transition:opacity .22s ease,transform .22s ease}
 /* 2026-12-16 개선 #4: 상단 띠 안내를 4초 간격으로 교대 — 카톡 친구 추가 1만원 할인을 사이트에서도 알린다 */
-.topnote .tn-t.tn-out{opacity:0;transform:translateY(-3px)}
+/* 2026-12-17 개선 #1: 상단 띠 문구가 바뀔 때 글자가 비어 보이던 전환 공백을 없앤다.
+   글자는 먼저 바꾸고(빈 순간 0) 살짝 떠오르며 밝아지기만 한다. */
+.topnote .tn-t.tn-in{animation:tnIn .26s ease}
+@keyframes tnIn{from{opacity:.55;transform:translateY(2px)}to{opacity:1;transform:none}}
 .topnote .tn-a{flex:none;display:inline-flex;align-items:center;gap:4px;height:21px;padding:0 8px 0 6px;border-radius:999px;
   background:#FEE500;color:#191919;font-weight:700;font-size:10px;letter-spacing:.01em;line-height:1}
 .topnote .tn-a svg{width:11px;height:11px;display:block;flex:none}
@@ -720,6 +726,19 @@ body.detail-open .toTop{bottom:calc(94px + env(safe-area-inset-bottom))}
 .cat-hint.hide{display:none}
 @media(min-width:900px){ .cat-hint{padding-left:40px;padding-right:40px} }
 @media(min-width:900px){ .brands{flex-wrap:wrap;overflow:visible;row-gap:8px;padding-bottom:16px} }
+
+/* ---------------- 2026-12-17 개선 #2: 찜 목록은 카테고리 탭을 접는다 ----------------
+   찜 화면에서는 대분류·세부 탭이 찜 목록을 거르지 않고 다른 화면으로 넘어가는 길이라,
+   열자마자 첫 상품이 보이도록 「카테고리로 골라보기」 버튼으로 접어 두고 누르면 펼친다. */
+.catfold{display:none;padding:0 20px 12px}
+body.wish-view .catfold{display:block}
+body.wish-view.wish-catfold #tabs,
+body.wish-view.wish-catfold #subTabs{display:none}
+.catfold-btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border:1px solid var(--line);background:var(--accent-soft);
+  color:var(--ink-soft);font-size:12px;letter-spacing:.02em;font-weight:300;-webkit-tap-highlight-color:transparent}
+.catfold-btn .ar{font-size:10px;color:var(--muted)}
+.catfold-btn:active{background:var(--line-soft)}
+@media(min-width:900px){ .catfold{padding:0 40px 14px} .catfold-btn{font-size:12.5px} }
 
 /* ---------------- 찜한 상품 한꺼번에 카톡 문의 ---------------- */
 .wishbar{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#fff}
@@ -1041,6 +1060,9 @@ body.promo-open .mbar{display:none}
   <section class="catalog" id="catalog">
     <div class="cat-head">
       <div class="cat-title"><h2 id="catName">ALL ITEMS</h2><span class="c" id="catCount"></span></div>
+      <div class="catfold" id="catFoldWrap">
+        <button type="button" class="catfold-btn" id="catFoldBtn" aria-expanded="false" aria-controls="tabs">카테고리로 골라보기 <span class="ar" aria-hidden="true">▾</span></button>
+      </div>
       <nav class="tabs" id="tabs" aria-label="대분류"></nav>
       <nav class="tabs subtabs hide" id="subTabs" aria-label="세부 품목"></nav>
       <nav class="weekbar" id="weekBar" aria-label="빠른 모아보기">
@@ -1182,8 +1204,11 @@ body.promo-open .mbar{display:none}
     setInterval(function(){
       if(document.hidden) return;
       on = !on;
-      t.classList.add('tn-out');
-      setTimeout(function(){ t.textContent = on ? second : first; t.classList.remove('tn-out'); }, 230);
+      /* 2026-12-17 개선 #1: 글자를 먼저 바꾼 뒤 밝아지기만 해서, 바뀌는 순간 비어 보이지 않는다 */
+      t.textContent = on ? second : first;
+      t.classList.remove('tn-in');
+      void t.offsetWidth;
+      t.classList.add('tn-in');
     }, 4000);
   })();
   function qrOpen(){
@@ -1647,7 +1672,8 @@ body.promo-open .mbar{display:none}
     recentTrack.innerHTML = items.map(function(r){
       return '<button type="button" class="rec-card" data-rec="'+esc(r.i)+'" aria-label="'+esc(r.n || '')+'">'+
         '<span class="ph">'+(r.t ? '<img loading="lazy" decoding="async" alt="'+esc(r.n || '')+'" src="'+esc(thumb(r.t))+'" onerror="retryImg(this)">' : '')+'</span>'+
-        '<span class="nm">'+esc(r.n || '')+'</span></button>';
+        '<span class="nm">'+esc(r.n || '')+'</span>'+
+        (r.d ? '<span class="no">No.'+esc(String(r.d))+'</span>' : '')+'</button>';
     }).join('');
   }
   function openRecent(id){
@@ -3597,7 +3623,21 @@ body.promo-open .mbar{display:none}
     weekLastDay = 0;                     /* 2026-12-15 개선 #3: 날짜 구분선을 처음부터 다시 */
     grid.innerHTML = ''; sentinel.style.display = 'flex';
   }
-  function updateLine(){ updateLineRaw(); renderWishBar(); renderRecent(); syncDocTitle(); }
+  /* 2026-12-17 개선 #2: 찜 화면에서만 「카테고리로 골라보기」 버튼을 보여 주고, 접힌 상태면 탭을 감춘다.
+     찜 화면에 들어올 때는 항상 접힌 채로 시작해 첫 상품이 바로 보이게 한다. */
+  var wishCatFold = true;
+  function syncWishView(){
+    if(!document.body) return;
+    var on = (state.mode === 'wish');
+    document.body.classList.toggle('wish-view', on);
+    document.body.classList.toggle('wish-catfold', on && wishCatFold);
+    var b = el('catFoldBtn');
+    if(b){
+      b.setAttribute('aria-expanded', (on && !wishCatFold) ? 'true' : 'false');
+      var ar = b.querySelector('.ar'); if(ar) ar.textContent = wishCatFold ? '▾' : '▴';
+    }
+  }
+  function updateLine(){ syncWishView(); updateLineRaw(); renderWishBar(); renderRecent(); syncDocTitle(); }
   function updateLineRaw(){
     renderWeekBar();
     if(linkCopyBtn) linkCopyBtn.hidden = (state.mode === 'wish' || state.mode === 'shared' || state.mode === 'chk');
@@ -3617,7 +3657,7 @@ body.promo-open .mbar{display:none}
     }
     if(state.mode === 'wish'){
       resultText.innerHTML = '<b>찜한 상품</b>';
-      countText.textContent = state.items.length + ' items';
+      countText.textContent = '';   /* 2026-12-17 개선 #2: 위 'WISH LIST 4 ITEMS'와 같은 숫자를 두 번 적지 않는다 */
       return;
     }
     if(state.mode === 'shared'){
@@ -3965,6 +4005,7 @@ body.promo-open .mbar{display:none}
   function showWish(){
     clearSearchHash(); clearSearchInput(); state.week = false;
     state.sGroup = null; state.sBrand = null;
+    if(state.mode !== 'wish') wishCatFold = true;   /* 2026-12-17 개선 #2: 찜 화면으로 새로 들어올 때는 탭을 접은 채로 */
     state.mode = 'wish'; state.q = ''; state.items = wishShown(); state.done = true;
     renderRecent();
     state.brand = null; state.cat = null; state.queue = null;
@@ -4062,6 +4103,11 @@ body.promo-open .mbar{display:none}
     scrollCatalogIntoView();
   }
   el('wishBtn').addEventListener('click', goWish);
+  /* 2026-12-17 개선 #2: 접힌 카테고리 탭 펼치기/접기 */
+  var catFoldBtn = el('catFoldBtn');
+  if(catFoldBtn) catFoldBtn.addEventListener('click', function(){
+    wishCatFold = !wishCatFold; syncWishView();
+  });
   /* ---------------- 2026-12-14 개선 #3: ● 이번 주 신상 퀵 필터 ----------------
      최근 7일 안에 올라온 상품만 모아 본다. 건수는 하드코딩하지 않고 피드(data/n/all-*.json)의
      time_stamp(t)를 그때그때 세어 칩에 적는다. 피드는 최신순이라 최근 7일에 드는 조각까지만
@@ -5411,6 +5457,8 @@ body.promo-open .mbar{display:none}
     function add(list){
       (list || []).forEach(function(o){
         if(!o || !o.i || o.i === p.i) return;
+        /* 2026-12-17 개선 #2: 지은님이 지운 상품은 연관상품에서 빼고 다음 정상 상품으로 채운다. */
+        if(isDeleted(o)) return;
         if(!o.m || !o.m.length || !o.m[0]) return;
         if(o.b !== p.b || o.c !== p.c) return;
         if(seen[o.i]) return;
