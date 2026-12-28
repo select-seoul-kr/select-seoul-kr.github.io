@@ -1175,6 +1175,199 @@ body.wish-view .card .rank-badge{left:6px;top:46px}
 /* ③ 찜 목록 — 선택 사진 저장 버튼은 공유받은 찜 화면에서는 숨긴다 */
 body.shared-view #wishSavePhotos{display:none !important}
 </style>
+
+<style id="redesign1228">
+/* =====================================================================
+   SELECT SEOUL (셀렉트 서울) — 2026-12-28 전면개편
+   테마: 「SEOUL MODERN SELECT SHOP」 서울 모던 편집숍 (29CM/무신사 결)
+   · 밝은 화이트 + 코발트 블루(#1d4ed8 ~ #274472) 포인트
+   · 좌측 정렬 스포티·클린 헤더 (볼드 산세리프 워드마크 + 블루 도트)
+   · 모던 산세리프 타이포 · 코발트 블루 라운드 배너 히어로
+   · 모바일 3열 촘촘한 그리드 · 알약(pill) 필터칩 강조
+   · 라운드 화이트 하단 네비 + 코발트 활성/문의 버튼
+   기존 CSS 뒤에 덧붙여 겹쳐 쓰기만 한다(마크업·JS·데이터 변경 없음).
+   이 사이트 테마 변수는 !important로 고정돼 있어 함께 !important로 덮는다.
+   ===================================================================== */
+:root{
+  --bg:#FFFFFF !important; --paper:#FFFFFF !important; --ink:#0E1320 !important;
+  --ink-soft:#3B4250 !important; --muted:#7B8494 !important; --line:#E3E8F0 !important;
+  --line-soft:#EFF2F7 !important; --accent:#1D4ED8 !important; --accent-soft:#EEF3FF !important;
+  --radius:10px !important;
+  --kakao:#3C1E1E; --kakao-bg:#FEE500;
+}
+body{background:#FFFFFF !important;color:#0E1320;font-family:"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+
+/* ---------------- 타이포: 세리프 → 모던 산세리프 ---------------- */
+.serif,.logo,.drawer-head .t,footer .fmark,.cat-title h2,.today-head h2,.rail-head h2,.empty .big,.d-name,.today-head .ttab,.hero-copy h1,.today-brands .tb-lbl,.daysep .dd,.hero-copy .k,footer .fsub{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif !important}
+.cat-title h2,.today-head h2,.rail-head h2{font-weight:900;letter-spacing:-.01em}
+.hero-copy h1{font-weight:900;letter-spacing:-.02em}
+.d-name{font-weight:700;letter-spacing:-.01em}
+.d-hdr .logo{font-size:14px;letter-spacing:-.01em;padding-left:0;font-weight:900;color:#0E1320}
+
+/* ---------------- 상단 공지 띠 · 헤더 (좌측 정렬 스포티·클린) ---------------- */
+.topnote{background:#1D4ED8;color:#FFFFFF}
+.topnote .tn-dot{background:#FFFFFF}
+.topnote .tn-t{font-weight:500}
+.topnote .tn-a{background:#FFFFFF;color:#1D4ED8;font-weight:800}
+.hdr,.hdr.plain{background:#FFFFFF !important;border-bottom:1px solid #E3E8F0 !important;height:56px;padding:0 6px 0 4px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hdr .ic{color:#0E1320}
+.hdr .logo{margin:0 0 0 2px;padding-left:0;font-size:17px;font-weight:900;letter-spacing:-.02em;color:#0E1320;text-transform:uppercase;font-family:"Noto Sans KR",sans-serif !important}
+.hdr .logo::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1D4ED8;margin-left:5px;vertical-align:1px}
+.hdr-right{margin-left:auto}
+.hdr .badge{background:#1D4ED8;color:#FFFFFF}
+.catmenu{background:#FFFFFF;border-bottom:1px solid #EDF0F6;justify-content:flex-start;gap:6px;padding:9px 14px 10px}
+.catmenu a{padding:6px 12px;border-radius:999px;background:#F2F5FA;border:0;font-size:11px;font-weight:700;letter-spacing:0;color:#4B5565;text-transform:none}
+.catmenu a.on{background:#1D4ED8;color:#FFFFFF;font-weight:800}
+
+/* ---------------- 히어로 — 코발트 블루 라운드 배너 (좌측 정렬) ---------------- */
+.hero{padding:12px 14px 0;background:#FFFFFF}
+.hero-inner{display:block;padding:24px 20px 22px;border-radius:18px;background:linear-gradient(135deg,#1D4ED8 0%,#274472 100%);text-align:left;position:relative;overflow:hidden}
+.hero-inner::after{content:"";position:absolute;right:-34px;top:-34px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}
+.hero-copy{max-width:100%;color:#FFFFFF;text-align:left;position:relative;z-index:1}
+.hero-copy .k{color:#BFD2FF;letter-spacing:.2em;font-size:9px;font-weight:700}
+.hero-copy h1{color:#FFFFFF;font-size:27px;line-height:1.25;letter-spacing:-.02em;margin:10px 0 8px}
+.hero-copy p{color:#D6E2FF;font-size:11px;letter-spacing:.01em;line-height:1.65;font-weight:400}
+.hero-btns{justify-content:flex-start;margin-top:16px;gap:8px}
+.hero-cta{background:#FFFFFF;border:0;color:#1D4ED8;border-radius:999px;padding:11px 18px;font-size:10.5px;font-weight:800;letter-spacing:0;text-transform:none}
+.hero-cta svg{stroke:currentColor}
+.hero-cta:hover{background:#EEF3FF}
+.hero-kakao{background:#FEE500;color:#3C1E1E;border-radius:999px;padding:11px 16px;font-size:10.5px;font-weight:800;letter-spacing:0;text-transform:none}
+
+/* ---------------- 검색 — 연회색 라운드 필드 + 코발트 버튼 ---------------- */
+.isearch{padding:12px 14px 0}
+.is-form{height:48px;border:0;border-radius:12px;background:#F4F6FA;padding-left:2px}
+.is-form .is-ic{color:#1D4ED8;width:38px}
+.is-form input{font-size:12.5px;font-weight:500}
+.is-form input::placeholder{color:#9AA4B5;font-size:11px;font-weight:400}
+.is-btn{height:38px;margin:0 4px 0 0;border-radius:10px;background:#1D4ED8;color:#FFFFFF;letter-spacing:0;font-size:11px;font-weight:800;padding:0 14px;text-transform:none}
+.is-btn:hover{background:#274472}
+.is-keys{margin-top:9px;gap:6px;padding-bottom:4px}
+.is-keys .lbl{color:#9AA4B5;letter-spacing:.1em;margin-right:0}
+.is-keys button{background:#F4F6FA;border-radius:999px;padding:5px 11px;margin-right:0;font-size:10.5px;font-weight:600;color:#3B4250}
+.is-keys button:hover{color:#1D4ED8;border-bottom-color:transparent}
+
+/* ---------------- TODAY — 알약 탭 · 3열 촘촘 그리드 ---------------- */
+.today{padding:14px 0 6px}
+.today-head{padding:0 14px 10px;border-bottom:0;justify-content:flex-start;gap:14px}
+.today-head .today-tabs{gap:6px}
+.today-head .ttab{padding:6px 12px;border-radius:999px;font-weight:800;font-size:11.5px;letter-spacing:-.01em;color:#8B95A6;background:#F2F5FA;border:0;line-height:1.3}
+.today-head .ttab.on{color:#FFFFFF;background:#1D4ED8;border:0}
+.today-head .ttab-sep{display:none}
+.today-head .more{color:#9AA4B5;font-size:9px;letter-spacing:0;margin-left:auto}
+.today-brands{padding:10px 14px 4px;gap:6px}
+.today-brands .tb-lbl{font-weight:900;font-size:10px;letter-spacing:0;color:#0E1320;text-transform:none;padding-right:2px}
+.today-brands .tchip{height:32px;border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;font-weight:600;font-size:10.5px;padding:0 12px;color:#3B4250}
+.today-brands .tchip.on{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF}
+.today-brands .tchip.on .n{color:rgba(255,255,255,.8)}
+.today-brand-all{padding:8px 14px 0}
+.today-brand-all button{border:1px solid #1D4ED8;border-radius:999px;color:#1D4ED8;background:#FFFFFF;font-weight:700}
+.today-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px;padding:12px 10px 0}
+.today-more{padding:16px 14px 4px}
+.today-more a{color:#1D4ED8;border-bottom-color:#1D4ED8;letter-spacing:.08em;font-weight:800;font-size:10.5px;text-transform:none}
+
+/* ---------------- 카드 — 모서리 라운드 · 무테두리 · 작은 산세리프 ---------------- */
+.card{border:0 !important;border-radius:0 !important;background:transparent !important;padding:0}
+.card .thumb{border-radius:8px;overflow:hidden;background:#F1F4F9;box-shadow:none}
+.card .brand-badge{background:rgba(255,255,255,.94);color:#1D4ED8;letter-spacing:.06em;font-weight:800;font-size:7.5px;border-radius:0 4px 0 0;top:auto;bottom:0;left:0;padding:4px 7px}
+.card .thumb-count{background:rgba(14,19,32,.6);color:#FFFFFF;border-radius:4px 0 0 0;font-size:8.5px;padding:3px 6px}
+.card .heart{color:#0E1320}
+.card .heart::before{background:rgba(255,255,255,.88);width:24px;height:24px;top:8px;right:8px}
+.card .heart svg{width:12px;height:12px}
+.card .heart.on{color:#1D4ED8}
+.card .new-badge{background:#1D4ED8;color:#FFFFFF;letter-spacing:.06em;font-weight:800;border-radius:4px;font-size:7px;padding:2px 5px}
+.card .brand-badge{font-size:7px;padding:3px 5px}
+.card .rank-badge{background:#0E1320;color:#FFFFFF;border-radius:4px}
+.card .p-name{font-size:10px;line-height:1.45;margin:6px 1px 2px;color:#0E1320;font-weight:500;letter-spacing:-.01em}
+.card .p-meta{font-size:8px;color:#8B95A6;letter-spacing:0;gap:4px;margin:0 1px;text-transform:none}
+.card .p-meta .dot{display:none}
+.card .p-meta .ask,.card .p-meta .p-no{color:#8B95A6;font-size:8px;letter-spacing:0}
+.card .cnav-b{background:rgba(29,78,216,.55);width:22px;height:34px}
+
+/* ---------------- 카탈로그 — 알약 탭·칩 강조 · 3열 촘촘 ---------------- */
+.catalog{margin-top:16px}
+.cat-head{background:rgba(255,255,255,.97) !important;border-bottom:1px solid #EDF0F6;padding:12px 0 0}
+.cat-title{padding:0 14px 10px}
+.cat-title h2{font-size:16px;font-weight:900;letter-spacing:-.01em;color:#0E1320}
+.cat-title .c{font-size:10px;letter-spacing:0;color:#9AA4B5}
+.tabs{gap:6px;padding:0 14px}
+.tab{padding:8px 13px;min-height:0;border-radius:999px;background:#F2F5FA;color:#4B5565;font-size:11.5px;font-weight:700;letter-spacing:0;border-bottom:0}
+.tab.active{background:#1D4ED8;color:#FFFFFF;border-bottom:0;font-weight:800}
+.tabs.subtabs{border-top:0;gap:6px;padding:6px 14px 0}
+.tabs.subtabs .tab{font-size:10.5px;padding:6px 11px}
+.weekbar{padding:8px 14px 4px}
+.chip{border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;color:#3B4250;font-weight:600;font-size:10.5px;letter-spacing:0;padding:8px 12px}
+.chip .n{color:#9AA4B5}
+.chip.active{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF}
+.chip.active .n{color:rgba(255,255,255,.8)}
+.chip.week-chip{background:#FFFFFF;border-color:#E3E8F0;color:#3B4250}
+.chip.week-chip.active{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF}
+.weekdays{padding:8px 14px 2px}
+.weekdays .wchip{border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;color:#3B4250;font-weight:600}
+.weekdays .wchip.on{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF}
+.brands{padding:0 14px 10px;gap:6px}
+.brands-lbl{color:#9AA4B5;letter-spacing:.06em}
+.daysep{border-top:1px solid #E3E8F0;color:#0E1320}
+.daysep .dd{color:#1D4ED8}
+.cat-hint{border-top:1px solid #EDF0F6;color:#4B5565}
+.cat-hint .ar{color:#1D4ED8}
+.result-line{padding:12px 14px 0;color:#8B95A6;letter-spacing:0;font-size:10px;text-transform:none}
+.result-line b{color:#0E1320}
+.rl-copy{border-radius:999px;border:1px solid #E3E8F0;background:#FFFFFF;color:#4B5565;font-size:9.5px;padding:4px 10px}
+.sortb{color:#9AA4B5;font-weight:600}
+.sortb.on{color:#1D4ED8;border-bottom-color:#1D4ED8}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 6px;padding:12px 10px 28px}
+
+/* ---------------- 푸터 · 플로팅 ---------------- */
+footer{background:#0E1420;border-top:0;color:#B9C2D0}
+footer .fmark{color:#FFFFFF;font-weight:900;letter-spacing:.12em;padding-left:0;font-size:18px}
+footer .fsub{color:#7FA6FF;letter-spacing:.2em}
+footer h4{color:#FFFFFF;letter-spacing:.06em;font-weight:700}
+footer p{color:#9AA4B5}
+footer .copy{color:#6B7689;border-top:1px solid rgba(255,255,255,.12)}
+footer .f-kakao{background:#FEE500;color:#3C1E1E;border-radius:999px}
+.toTop{background:#FFFFFF;border:1px solid #E3E8F0;color:#1D4ED8}
+.qr-t{color:#1D4ED8}
+
+/* ---------------- 모바일 하단 네비 — 라운드 화이트 + 코발트 ---------------- */
+@media(max-width:768px){
+  .mbar{background:#FFFFFF;border-top:1px solid #E3E8F0;border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(15,23,42,.08);padding:0 8px env(safe-area-inset-bottom);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mbar .mb{height:56px;font-size:10px;font-weight:700;letter-spacing:0;color:#9AA4B5}
+  .mbar .mb.on{color:#1D4ED8}
+  .mbar .mb-k{background:#1D4ED8;color:#FFFFFF;border-radius:12px;height:42px;margin:7px 2px 7px 4px;font-size:11px;font-weight:800;letter-spacing:0}
+}
+
+/* 3열 촘촘 카드에서는 슬라이드 도트를 숨겨 사진이 시원하게 보이게 */
+@media(max-width:899px){
+  .today-grid .card .cnav-dots,
+  .grid > .card .cnav-dots{display:none}
+  .today-grid .card .cnav-b,
+  .grid > .card .cnav-b{width:20px;height:28px;font-size:12px}
+  .today-grid .card .heart,
+  .grid > .card .heart{width:40px;height:40px}
+  .today-grid .card .heart::before,
+  .grid > .card .heart::before{top:8px;right:8px}
+}
+
+/* =====================================================================
+   데스크톱(≥900px): 기존 4열 그리드 유지 + 새 톤
+   ===================================================================== */
+@media(min-width:900px){
+  .hdr .logo{font-size:19px}
+  .catmenu{padding:10px 40px}
+  .hero{padding:16px 40px 0}
+  .hero-inner{padding:36px 36px 32px}
+  .hero-copy h1{font-size:clamp(34px,3.6vw,44px)}
+  .isearch{padding:16px 40px 0}
+  .today{padding:20px 40px 6px}
+  .today-head{padding:0 0 12px}
+  .today-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 12px;padding:16px 0 0}
+  .cat-title{padding-left:40px;padding-right:40px}
+  .tabs,.brands,.weekbar,.weekdays{padding-left:40px;padding-right:40px}
+  .result-line{padding:14px 40px 0}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 14px;padding:18px 40px 40px}
+  .card .p-name{font-size:11.5px}
+}
+</style>
 </head>
 <body>
 
