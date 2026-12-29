@@ -1367,6 +1367,12 @@ footer .f-kakao{background:#FEE500;color:#3C1E1E;border-radius:999px}
   .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 14px;padding:18px 40px 40px}
   .card .p-name{font-size:11.5px}
 }
+
+/* 2026-12-29: 관리자 모드 카드 버튼(삭제·이동·수정) — 3열 카드 폭(119px) 안에 한 줄로 들어가게 카드 안 3등분(관리자 버튼에만 적용, 손님 화면 무변경) */
+.card .adm-del,.card .adm-move,.card .adm-edit{min-width:0;width:min(calc((100% - 10px)/3),44px);padding:0 2px;box-sizing:border-box;letter-spacing:.02em}
+.card .adm-del{left:2px}
+.card .adm-move{left:calc(min(calc((100% - 10px)/3),44px) + 5px)}
+.card .adm-edit{left:calc(2*min(calc((100% - 10px)/3),44px) + 8px)}
 </style>
 </head>
 <body>
