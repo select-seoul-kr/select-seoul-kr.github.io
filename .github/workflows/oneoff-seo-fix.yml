@@ -1,0 +1,25 @@
+name: oneoff-seo-fix
+on:
+  push:
+    paths:
+      - '.github/workflows/oneoff-seo-fix.yml'
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply fixes
+        run: |
+          echo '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' | base64 -d | python3 -c "import sys,zlib;exec(zlib.decompress(sys.stdin.buffer.read()))"
+          git config user.name "hayun8031-afk"
+          git config user.email "hayun8031-afk@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -q -m "SELECT SEOUL — /browse/g/bag/ JSON-LD(CollectionPage·BreadcrumbList) 추가 · 1091_16·17 설명글 정리(120~150자)"
+          git push -q
+          git rm -q --ignore-unmatch .github/workflows/oneoff-seo-fix.yml
+          git commit -q -m "임시 워크플로 제거 [skip ci]"
+          git push -q
